@@ -1,57 +1,84 @@
-import {
-  SiC, SiJavascript, SiPython, SiReact, SiDjango,
-  SiLaravel, SiFlutter, SiDart, SiLinux, SiGit, SiPhp
-} from 'react-icons/si';
-import { FaJava } from 'react-icons/fa';
-import TitreSection from '../components/TitreSection';
+import { useEffect } from 'react';
+import portrait from '../assets/new-me.png';
 
-const stack = {
-  'Systèmes & Programmation': [
-    { icon: <SiC />, name: 'C' },
-    { icon: <FaJava />, name: 'Java' },
-    { icon: <SiLinux />, name: 'Linux' },
-    { icon: <SiGit />, name: 'Git' },
-  ],
-  'Développement Web': [
-    { icon: <SiReact />, name: 'React' },
-    { icon: <SiDjango />, name: 'Django' },
-    { icon: <SiLaravel />, name: 'Laravel' },
-    { icon: <SiJavascript />, name: 'JavaScript' },
-    { icon: <SiPython />, name: 'Python' },
-    { icon: <SiPhp />, name: 'PHP' },
-  ],
-  'Développement Mobile': [
-    { icon: <SiFlutter />, name: 'Flutter' },
-    { icon: <SiDart />, name: 'Dart' },
-  ],
-};
+const parcours = [
+  {
+    periode: '2026 — 2027',
+    titre: 'MASTER 1 — GÉNIE LOGICIEL',
+    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • ARCHITECTURES LOGICIELLES, SYSTÈMES & DEVOPS',
+  },
+  {
+    periode: '2025 — 2026',
+    titre: 'LICENCE 3 — GÉNIE LOGICIEL',
+    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • GÉNIE LOGICIEL & DÉVELOPPEMENT WEB',
+  },
+  {
+    periode: '2023 — 2024',
+    titre: 'LICENCE 2 — INFORMATIQUE',
+    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • ALGORITHMIQUE, BASES DE DONNÉES & SYSTÈMES',
+  },
+  {
+    periode: '2022 — 2023',
+    titre: 'LICENCE 1 — MATHÉMATIQUES INFORMATIQUE',
+    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • FONDAMENTAUX SCIENTIFIQUES & PROGRAMMATION',
+  },
+];
 
 function About() {
-  return (
-    <section id="about" className="px-6 sm:px-10 py-20 md:py-28 isolate">
-      <TitreSection
-        numero="02"
-        commentaire="mes outils"
-        titre="Stack"
-        sousTitre="Les outils avec lesquels je travaille au quotidien."
-      />
+  useEffect(() => {
+    document.title = '2YLIT — À propos';
+  }, []);
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        {Object.entries(stack).map(([categorie, techs]) => (
-          <div key={categorie} className="carte p-carte">
-            <h3 className="text-encre font-semibold mb-6">{categorie}</h3>
-            <ul className="flex flex-col gap-3">
-              {techs.map((tech) => (
-                <li key={tech.name} className="flex items-center gap-3 text-accent">
-                  <span className="text-lg">{tech.icon}</span>
-                  {tech.name}
-                </li>
-              ))}
-            </ul>
+  return (
+    <div className="about-screen">
+      <div className="container">
+        <section className="about-grid">
+          <div className="about-left" onContextMenu={(e) => e.preventDefault()}>
+            <img
+              src={portrait}
+              alt="Portrait de 2YLIT"
+              className="about-portrait"
+              fetchPriority="high"
+              draggable="false"
+            />
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brutal about-cv-btn"
+            >
+              TÉLÉCHARGER CV ↓
+            </a>
           </div>
-        ))}
+
+          <div className="about-right">
+            <article className="card-brutal about-bio-card">
+              <h1 className="card-title-lg">QUI SUIS-JE ?</h1>
+              <p className="about-bio-text">
+                ABDOULAYE BALDE, ÉTUDIANT EN MASTER 1 GÉNIE LOGICIEL À L&apos;UNIVERSITÉ
+                IBA DER THIAM DE THIÈS. JE CONSTRUIS DES APPLICATIONS WEB &amp; MOBILES ET
+                J&apos;EXPLORE LE BAS NIVEAU AVEC LINUX, C, GO &amp; EBPF, TOUT EN ME
+                DIRIGEANT VERS LE DEVOPS.
+              </p>
+            </article>
+
+            <article className="card-brutal about-timeline-card">
+              <h2 className="card-title-lg">PARCOURS ACADÉMIQUE</h2>
+              <div className="timeline">
+                {parcours.map((etape) => (
+                  <div key={etape.periode} className="timeline-item">
+                    <span className="timeline-dot" aria-hidden="true" />
+                    <span className="badge-green">{etape.periode}</span>
+                    <h3>{etape.titre}</h3>
+                    <p>{etape.details}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }
 

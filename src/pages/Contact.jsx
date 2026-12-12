@@ -1,7 +1,15 @@
-import { useState } from 'react';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { useState, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
-import TitreSection from '../components/TitreSection';
+
+const reseaux = [
+  { href: 'https://github.com/LayeBALDEabdou', label: 'GITHUB' },
+  {
+    href: 'https://www.linkedin.com/in/abdoulaye-balde-708a75377/',
+    label: 'LINKEDIN',
+  },
+  { href: 'https://www.instagram.com/2ylite__/', label: 'INSTAGRAM' },
+  { href: 'mailto:twoylit@gmail.com', label: 'TWOYLIT@GMAIL.COM', mail: true },
+];
 
 function Contact() {
   const [nom, setNom] = useState('');
@@ -11,108 +19,130 @@ function Contact() {
   const [statutType, setStatutType] = useState('');
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    document.title = '2YLIT — Contact';
+  }, []);
+
   const isValidEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
 
-  const handleSubmit = () => {
-    if (!nom || !email || !message) {
-      setStatut('Veuillez remplir tous les champs.');
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!nom.trim() || !email.trim() || !message.trim()) {
+      setStatut('VEUILLEZ REMPLIR TOUS LES CHAMPS.');
       setStatutType('error');
       return;
     }
 
     if (!isValidEmail(email)) {
-      setStatut('Veuillez entrer un email valide.');
+      setStatut('VEUILLEZ ENTRER UN EMAIL VALIDE.');
       setStatutType('error');
       return;
     }
 
     setLoading(true);
     setStatut('');
+    setStatutType('');
 
-    emailjs.send(
-      'service_l6lj7um',
-      'template_kv6lgql',
-      { nom, email, message },
-      'zomioco6AdrbWYEie'
-    )
+    emailjs
+      .send(
+        'service_l6lj7um',
+        'template_kv6lgql',
+        { nom, email, message },
+        'zomioco6AdrbWYEie'
+      )
       .then(() => {
-        setStatut('Message envoyé avec succès !');
+        setStatut('MESSAGE ENVOYÉ ! JE VOUS RÉPONDS RAPIDEMENT.');
         setStatutType('success');
         setNom('');
         setEmail('');
         setMessage('');
       })
       .catch(() => {
-        setStatut('Erreur lors de l\'envoi. Réessaie plus tard.');
+        setStatut("ERREUR LORS DE L'ENVOI. RÉESSAYEZ PLUS TARD.");
         setStatutType('error');
       })
       .finally(() => setLoading(false));
   };
 
-  const champ = "border-b-2 border-accent/20 py-3 text-corps text-encre outline-none focus:border-accent transition-colors duration-300 placeholder-discret bg-transparent rounded-none appearance-none";
-
   return (
-    <section id="contact" className="px-6 sm:px-10 py-20 md:py-28 isolate">
-      <TitreSection
-        numero="03"
-        commentaire="restons en contact"
-        titre="Contact"
-        sousTitre="Projet freelance, collaboration ou simple échange : écrivez-moi."
-        className="max-w-2xl"
-      />
+    <div className="container">
+      <section className="contact-grid">
+        <form onSubmit={handleSubmit} className="card-brutal" noValidate>
+          <div className="form-group">
+            <label htmlFor="contact-nom">NOM / ORGANISATION</label>
+            <input
+              type="text"
+              id="contact-nom"
+              name="nom"
+              placeholder="VOTRE NOM"
+              value={nom}
+              onChange={(e) => setNom(e.target.value)}
+              required
+            />
+          </div>
 
-      <div className="max-w-2xl mx-auto carte p-carte flex flex-col gap-7">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="contact-nom" className="surtitre">Nom</label>
-          <input
-            id="contact-nom"
-            type="text"
-            placeholder="Votre nom"
-            value={nom}
-            onChange={(e) => setNom(e.target.value)}
-            className={champ}
-          />
-        </div>
+          <div className="form-group">
+            <label htmlFor="contact-email">ADRESSE E-MAIL</label>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="VOUS@EXEMPLE.COM"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="contact-email" className="surtitre">Email</label>
-          <input
-            id="contact-email"
-            type="email"
-            placeholder="Votre email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={champ}
-          />
-        </div>
+          <div className="form-group">
+            <label htmlFor="contact-message">MESSAGE</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={5}
+              placeholder="PARLEZ-MOI DE VOTRE PROJET..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              required
+            />
+          </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="contact-message" className="surtitre">Message</label>
-          <textarea
-            id="contact-message"
-            rows={5}
-            placeholder="Votre message..."
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className={`${champ} resize-none`}
-          />
-        </div>
+          <button type="submit" className="btn-brutal" disabled={loading}>
+            {loading ? 'ENVOI EN COURS...' : 'ENVOYER LE MESSAGE →'}
+          </button>
 
-        {statut && (
-          <p className={statutType === 'success' ? 'text-green-600' : 'text-red-500'}>
+          <p
+            className={`form-status${statutType === 'error' ? ' error' : ''}`}
+            role="status"
+            aria-live="polite"
+          >
             {statut}
           </p>
-        )}
+        </form>
 
-        <button
-          onClick={handleSubmit}
-          disabled={loading}
-          className={`self-start inline-flex items-center gap-2 text-lien font-medium border-b-2 pb-1 transition-all duration-200 ${loading ? 'text-discret border-discret cursor-not-allowed' : 'text-accent border-accent hover:gap-3'}`}
-        >
-          {loading ? 'Envoi en cours...' : <>Envoyer <FiArrowUpRight /></>}
-        </button>
-      </div>
-    </section>
+        <aside className="card-brutal">
+          <h2 className="card-title-lg">LIENS DIRECTS</h2>
+          <p className="card-desc">
+            RETROUVEZ MON CODE ET MES RÉSEAUX PROFESSIONNELS.
+          </p>
+          <ul className="social-list">
+            {reseaux.map((r) => (
+              <li key={r.label}>
+                <a
+                  href={r.href}
+                  target={r.mail ? undefined : '_blank'}
+                  rel={r.mail ? undefined : 'noopener noreferrer'}
+                >
+                  <span>{r.label}</span>
+                  <span>↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </section>
+    </div>
   );
 }
 

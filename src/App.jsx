@@ -1,41 +1,27 @@
-import { useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Home from "./pages/Home";
-import Navbar from "./components/Navbar";
-import Projects from "./pages/Projects";
-import ProjetDetail from "./pages/ProjetDetail";
-import Footer from "./components/Footer";
-import GestionDefilement from "./components/GestionDefilement";
-
-const TITRE_SITE = '2YLIT-portfolio';
-
-function Accueil() {
-  useEffect(() => {
-    document.title = TITRE_SITE;
-  }, []);
-
-  return (
-    <>
-      <Home />
-      <Projects />
-      <About />
-      <Contact />
-    </>
-  );
-}
+import { Routes, Route } from 'react-router-dom';
+import About from './pages/About';
+import Projects from './pages/Projects';
+import ProjetDetail from './pages/ProjetDetail';
+import Stack from './pages/Stack';
+import Contact from './pages/Contact';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import GestionDefilement from './components/GestionDefilement';
 
 function App() {
   return (
-    <div className="relative bg-fond min-h-screen">
+    <div className="app-shell">
       <GestionDefilement />
       <Navbar />
-      <main>
+      <main className="app-main">
         <Routes>
-          <Route path="/" element={<Accueil />} />
+          <Route path="/" element={<About />} />
+          <Route path="/a-propos" element={<About />} />
+          <Route path="/projets" element={<Projects />} />
           <Route path="/projets/:slug" element={<ProjetDetail />} />
-          <Route path="*" element={<Accueil />} />
+          <Route path="/stack" element={<Stack />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<About />} />
         </Routes>
       </main>
       <Footer />
