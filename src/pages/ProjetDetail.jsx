@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import projects from '../data/projects';
 
+const numero = (i) => String(i + 1).padStart(2, '0');
+
 function ProjetDetail() {
   const { slug } = useParams();
   const index = projects.findIndex((p) => p.slug === slug);
@@ -16,15 +18,17 @@ function ProjetDetail() {
   if (!projet) {
     return (
       <div className="container">
-        <section className="page-header">
-          <div>
-            <Link to="/projets" className="back-link">
-              ← RETOUR AUX PROJETS
-            </Link>
-            <h1 className="display-title page-title">404</h1>
-            <p className="page-lead">CE PROJET N&apos;EXISTE PAS.</p>
-          </div>
+        <section className="detail-topbar">
+          <Link to="/projets" className="back-link">
+            ← RETOUR AUX PROJETS
+          </Link>
         </section>
+        <article className="card-brutal" style={{ marginBottom: '68px' }}>
+          <h1 className="card-title-lg">PROJET INTROUVABLE</h1>
+          <p className="detail-description">
+            Ce projet n&apos;existe pas ou a été déplacé.
+          </p>
+        </article>
       </div>
     );
   }
@@ -34,20 +38,10 @@ function ProjetDetail() {
 
   return (
     <div className="container">
-      <section className="detail-header">
-        <div>
-          <Link to="/projets" className="back-link">
-            ← RETOUR AUX PROJETS
-          </Link>
-          <h1 className="display-title page-title">{projet.title}</h1>
-          <div className="detail-badges">
-            {projet.techs.map((tech) => (
-              <span key={tech} className="badge-green badge-pill">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+      <section className="detail-topbar">
+        <Link to="/projets" className="back-link" style={{ marginBottom: 0 }}>
+          ← RETOUR AUX PROJETS
+        </Link>
 
         <div className="detail-actions">
           {projet.live && (
@@ -83,26 +77,34 @@ function ProjetDetail() {
           />
         </div>
 
-        <div className="detail-side">
-          <article className="card-brutal">
-            <h2 className="card-title-lg">APERÇU DU PROJET</h2>
-            <p className="detail-overview-text">{projet.details}</p>
-          </article>
+        <article className="card-brutal detail-card">
+          <div className="detail-card-head">
+            <span className="detail-index">
+              PROJET {numero(index)} / {numero(projects.length - 1)}
+            </span>
+            <h1 className="detail-card-title">{projet.title}</h1>
+            <div className="detail-badges">
+              {projet.techs.map((tech) => (
+                <span key={tech} className="badge-green badge-pill">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
 
-          {projet.highlights && projet.highlights.length > 0 && (
-            <article className="card-brutal">
-              <h2 className="card-title-lg">POINTS CLÉS</h2>
-              <div className="metrics-grid">
-                {projet.highlights.map((item) => (
-                  <div key={item.label}>
-                    <div className="metric-value">{item.value}</div>
-                    <div className="metric-label">{item.label}</div>
-                  </div>
+          <p className="detail-description">{projet.details}</p>
+
+          {projet.features && projet.features.length > 0 && (
+            <div className="detail-features-block">
+              <h2 className="detail-subhead">FONCTIONNALITÉS CLÉS</h2>
+              <ul className="detail-features">
+                {projet.features.map((feat) => (
+                  <li key={feat}>{feat}</li>
                 ))}
-              </div>
-            </article>
+              </ul>
+            </div>
           )}
-        </div>
+        </article>
       </section>
 
       <nav aria-label="Autres projets" className="detail-nav">

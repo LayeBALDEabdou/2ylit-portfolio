@@ -13,27 +13,32 @@ function Projects() {
     <div className="container">
       <section className="projects-grid">
         {projects.map((project, index) => (
-          <article key={project.slug} className="card-brutal project-card">
-            <div className="thumb-frame-lg">
+          <Link
+            key={project.slug}
+            to={`/projets/${project.slug}`}
+            className="card-brutal project-card"
+          >
+            <div className="project-thumb">
               <img
                 src={project.img}
                 alt={`Aperçu du projet ${project.title}`}
                 className="thumb-img"
                 loading="lazy"
               />
+              <span className="project-num">{numero(index)}</span>
             </div>
 
-            <div className="card-info">
-              <h2>
-                {numero(index)} — {project.title}
-              </h2>
+            <div className="project-body">
+              <div className="project-head">
+                <h2>{project.title}</h2>
+                <span className="project-arrow" aria-hidden="true">
+                  →
+                </span>
+              </div>
+              <p className="project-desc">{project.desc}</p>
               <span className="badge-green">{project.badge}</span>
-              <p className="card-desc">{project.desc}</p>
-              <Link to={`/projets/${project.slug}`} className="btn-white">
-                VOIR →
-              </Link>
             </div>
-          </article>
+          </Link>
         ))}
       </section>
     </div>

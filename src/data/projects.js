@@ -22,13 +22,13 @@ const projects = [
     desc: 'Gestion agricole & analytique',
     img: easyTol,
     details:
-      "Application web full-stack de gestion agricole développée avec Django, Alpine.js et Oracle : suivi des stocks, gestion de la production et analyse des performances financières en temps réel.",
+      "Application web full-stack dédiée à la gestion agricole : suivi des stocks, pilotage de la production et analyse des performances financières sur un tableau de bord clair.",
     techs: ['Django', 'Alpine.js', 'Python', 'Oracle'],
-    highlights: [
-      { value: 'FULLSTACK', label: 'Django + Alpine.js' },
-      { value: 'ORACLE', label: 'Base de données' },
-      { value: 'TEMPS RÉEL', label: 'Suivi stocks & prod.' },
-      { value: 'ANALYTIQUE', label: 'Rapports financiers' },
+    features: [
+      'Suivi en temps réel des stocks et de la production agricole',
+      'Tableaux de bord analytiques et rapports de performances financières',
+      'Backend Django connecté à une base de données Oracle',
+      'Interface fluide et réactive grâce à Alpine.js',
     ],
     github: 'https://github.com/LayeBALDEabdou/',
     live: '',
@@ -41,13 +41,13 @@ const projects = [
     desc: 'Observation kernel Linux',
     img: enclos,
     details:
-      "Outil système Linux de détection automatique des dépendances de projets par observation directe du kernel avec eBPF, C et Go.",
+      "Outil système Linux permettant de détecter automatiquement les dépendances réelles d'un projet par observation directe du noyau Linux.",
     techs: ['C', 'Go', 'Linux', 'eBPF'],
-    highlights: [
-      { value: 'KERNEL', label: 'Observation eBPF' },
-      { value: 'C / GO', label: 'Bas niveau & CLI' },
-      { value: 'LINUX', label: 'Système natif' },
-      { value: 'AUTO', label: 'Détection dépendances' },
+    features: [
+      'Observation directe des appels système au niveau du kernel via eBPF',
+      'Détection automatique des dépendances réellement utilisées',
+      'Sondes bas niveau écrites en C avec orchestration et CLI en Go',
+      'Aucune modification requise sur le projet observé',
     ],
     github: 'https://github.com/LayeBALDEabdou/',
     live: '',
@@ -60,13 +60,13 @@ const projects = [
     desc: 'Examens kiosk sécurisés',
     img: knyxis,
     details:
-      "Plateforme d'examen anti-triche avec environnement kiosk sécurisé pour les épreuves de programmation, construite avec Electron et Laravel.",
+      "Plateforme d'examen anti-triche conçue pour les épreuves de programmation, combinant une application desktop en mode kiosk sécurisé et un backend web de gestion.",
     techs: ['Electron', 'Laravel', 'JavaScript', 'Node.js'],
-    highlights: [
-      { value: 'KIOSK', label: 'Mode sécurisé' },
-      { value: 'DESKTOP', label: 'App Electron native' },
-      { value: 'LARAVEL', label: 'Backend & gestion' },
-      { value: 'ANTI-TRICHE', label: 'Épreuves de code' },
+    features: [
+      'Mode kiosk sécurisé limitant les tentatives de triche durant les épreuves',
+      'Application desktop développée avec Electron',
+      'Gestion des sessions, sujets et soumissions via Laravel',
+      'Adapté aux évaluations pratiques de programmation',
     ],
     github: 'https://github.com/LayeBALDEabdou/',
     live: '',
@@ -79,13 +79,13 @@ const projects = [
     desc: 'Monitoring mémoire CLI',
     img: ram_monitor,
     details:
-      "Outil CLI développé en C pour surveiller la mémoire RAM en temps réel sous Linux et identifier rapidement les processus les plus gourmands.",
+      "Outil en ligne de commande développé en C pour surveiller l'utilisation de la mémoire RAM sous Linux en temps réel et repérer rapidement les processus gourmands.",
     techs: ['C', 'Linux', 'System Programming'],
-    highlights: [
-      { value: 'CLI', label: 'Interface terminal' },
-      { value: '100% C', label: 'Empreinte minimale' },
-      { value: 'LINUX', label: 'Lecture /proc' },
-      { value: 'TEMPS RÉEL', label: 'Suivi processus' },
+    features: [
+      'Lecture directe des métriques mémoire Linux depuis /proc',
+      'Identification instantanée des processus les plus gourmands en RAM',
+      'Écrit entièrement en C avec une empreinte système minimale',
+      'Affichage terminal léger et mis à jour en temps réel',
     ],
     github: 'https://github.com/LayeBALDEabdou/',
     live: '',
@@ -99,13 +99,13 @@ const projects = [
     img: portfolio,
     logo: '/favicon.svg',
     details:
-      "Mon site portfolio personnel construit avec React, Vite et Tailwind CSS. Direction néo-brutaliste, navigation fluide et formulaire de contact connecté à EmailJS.",
+      "Mon site portfolio personnel construit avec React et Vite, dans une direction visuelle néo-brutaliste sur mesure avec formulaire de contact fonctionnel.",
     techs: ['React', 'Vite', 'Tailwind CSS', 'EmailJS'],
-    highlights: [
-      { value: 'REACT 19', label: 'SPA moderne' },
-      { value: 'VITE', label: 'Build ultra-rapide' },
-      { value: 'EMAILJS', label: 'Contact fonctionnel' },
-      { value: '100%', label: 'Design responsive' },
+    features: [
+      'Design néo-brutaliste sur mesure avec fond texture papier plié',
+      'Navigation multi-pages fluide avec React Router',
+      'Formulaire de contact fonctionnel relié à EmailJS',
+      'Mise en page responsive adaptée desktop et mobile',
     ],
     github: 'https://github.com/LayeBALDEabdou/2ylit-portfolio',
     live: 'https://2ylit-portfolio.vercel.app',

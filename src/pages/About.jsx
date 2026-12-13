@@ -1,27 +1,30 @@
 import { useEffect } from 'react';
-import portrait from '../assets/new-me.png';
+import { Link } from 'react-router-dom';
+import portrait from '../assets/new-me.webp';
 
-const parcours = [
+const outils = [
   {
-    periode: '2026 — 2027',
-    titre: 'MASTER 1 — GÉNIE LOGICIEL',
-    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • ARCHITECTURES LOGICIELLES, SYSTÈMES & DEVOPS',
+    groupe: 'LANGAGES',
+    tags: ['C', 'GO', 'JAVA', 'PYTHON', 'JAVASCRIPT', 'PHP', 'DART', 'SQL'],
   },
   {
-    periode: '2025 — 2026',
-    titre: 'LICENCE 3 — GÉNIE LOGICIEL',
-    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • GÉNIE LOGICIEL & DÉVELOPPEMENT WEB',
+    groupe: 'FRAMEWORKS',
+    tags: ['REACT', 'DJANGO', 'LARAVEL', 'FLUTTER', 'ELECTRON', 'TAILWIND CSS'],
   },
   {
-    periode: '2023 — 2024',
-    titre: 'LICENCE 2 — INFORMATIQUE',
-    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • ALGORITHMIQUE, BASES DE DONNÉES & SYSTÈMES',
+    groupe: 'SYSTÈME & DEVOPS',
+    tags: ['LINUX', 'EBPF', 'DOCKER', 'GIT', 'CI/CD'],
   },
+];
+
+const liensContact = [
+  { href: 'https://github.com/LayeBALDEabdou', label: 'GITHUB' },
   {
-    periode: '2022 — 2023',
-    titre: 'LICENCE 1 — MATHÉMATIQUES INFORMATIQUE',
-    details: 'UNIVERSITÉ IBA DER THIAM DE THIÈS • FONDAMENTAUX SCIENTIFIQUES & PROGRAMMATION',
+    href: 'https://www.linkedin.com/in/abdoulaye-balde-708a75377/',
+    label: 'LINKEDIN',
   },
+  { href: 'https://www.instagram.com/2ylite__/', label: 'INSTAGRAM' },
+  { href: 'mailto:twoylit@gmail.com', label: 'TWOYLIT@GMAIL.COM', mail: true },
 ];
 
 function About() {
@@ -62,16 +65,45 @@ function About() {
               </p>
             </article>
 
-            <article className="card-brutal about-timeline-card">
-              <h2 className="card-title-lg">PARCOURS ACADÉMIQUE</h2>
-              <div className="timeline">
-                {parcours.map((etape) => (
-                  <div key={etape.periode} className="timeline-item">
-                    <span className="timeline-dot" aria-hidden="true" />
-                    <span className="badge-green">{etape.periode}</span>
-                    <h3>{etape.titre}</h3>
-                    <p>{etape.details}</p>
+            <article className="card-brutal about-tools-card">
+              <h2 className="card-title-lg">JE TRAVAILLE AVEC</h2>
+              <div className="about-tools-groups">
+                {outils.map((item) => (
+                  <div key={item.groupe} className="about-tools-row">
+                    <span className="badge-green">{item.groupe}</span>
+                    <div className="about-tools-tags">
+                      {item.tags.map((tag) => (
+                        <span key={tag} className="stack-tag stack-tag-sm">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
+                ))}
+              </div>
+            </article>
+
+            <article className="card-brutal about-contact-card">
+              <div className="about-contact-head">
+                <h2 className="card-title-lg" style={{ marginBottom: 0 }}>
+                  CONTACT
+                </h2>
+                <Link to="/contact" className="btn-white">
+                  ÉCRIRE UN MESSAGE →
+                </Link>
+              </div>
+              <div className="about-contact-links">
+                {liensContact.map((lien) => (
+                  <a
+                    key={lien.label}
+                    href={lien.href}
+                    target={lien.mail ? undefined : '_blank'}
+                    rel={lien.mail ? undefined : 'noopener noreferrer'}
+                    className="contact-chip"
+                  >
+                    <span>{lien.label}</span>
+                    <span>↗</span>
+                  </a>
                 ))}
               </div>
             </article>

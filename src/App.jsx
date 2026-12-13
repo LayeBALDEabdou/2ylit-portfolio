@@ -1,8 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
 import About from './pages/About';
+import Parcours from './pages/Parcours';
 import Projects from './pages/Projects';
 import ProjetDetail from './pages/ProjetDetail';
-import Stack from './pages/Stack';
 import Contact from './pages/Contact';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -17,9 +17,10 @@ function App() {
         <Routes>
           <Route path="/" element={<About />} />
           <Route path="/a-propos" element={<About />} />
+          <Route path="/formation" element={<Parcours />} />
+          <Route path="/parcours" element={<Parcours />} />
           <Route path="/projets" element={<Projects />} />
           <Route path="/projets/:slug" element={<ProjetDetail />} />
-          <Route path="/stack" element={<Stack />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<About />} />
         </Routes>

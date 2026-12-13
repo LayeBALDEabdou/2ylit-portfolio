@@ -45,18 +45,18 @@ function Navbar() {
             </li>
             <li>
               <NavLink
-                to="/projets"
+                to="/formation"
                 className={({ isActive }) => (isActive ? 'active' : undefined)}
               >
-                PROJETS
+                FORMATION
               </NavLink>
             </li>
             <li>
               <NavLink
-                to="/stack"
+                to="/projets"
                 className={({ isActive }) => (isActive ? 'active' : undefined)}
               >
-                STACK
+                PROJETS
               </NavLink>
             </li>
           </ul>
